@@ -1,0 +1,926 @@
+{
+ "n_customers": 7043,
+ "n_columns": 21,
+ "blank_total": 11,
+ "blank_all_tenure0": true,
+ "dup_rows": 0,
+ "dup_ids": 0,
+ "missing_cells": 0,
+ "churn_rate": 26.536987079369588,
+ "n_churn": 1869,
+ "cleaning": [
+  {
+   "step": "TotalCharges converted from text to number",
+   "rows": 11,
+   "action": "Blank values (all new customers with tenure 0) set to 0, because they have not been billed yet"
+  },
+  {
+   "step": "Duplicates checked",
+   "rows": 0,
+   "action": "No duplicate rows or customer IDs"
+  },
+  {
+   "step": "Target encoded",
+   "rows": 7043,
+   "action": "Churn Yes/No converted to 1/0"
+  },
+  {
+   "step": "Yes/No columns converted",
+   "rows": 7043,
+   "action": "Partner, Dependents, PhoneService, PaperlessBilling become 0/1"
+  },
+  {
+   "step": "gender and customerID excluded from the model",
+   "rows": 7043,
+   "action": "customerID carries no information; gender is excluded for fairness and checked afterwards"
+  }
+ ],
+ "monthly_rev_lost": 139130.85,
+ "monthly_rev_total": 456116.6,
+ "rev_lost_pct": 30.503351555282137,
+ "avg_charge_churn": 74.44133226324237,
+ "avg_charge_stay": 61.26512369540008,
+ "annual_rev_lost": 1669570.2000000002,
+ "assoc": [
+  {
+   "variable": "Contract",
+   "chi2": 1184.5966,
+   "p_value": 0.0,
+   "cramers_v": 0.4101
+  },
+  {
+   "variable": "OnlineSecurity",
+   "chi2": 849.999,
+   "p_value": 0.0,
+   "cramers_v": 0.3474
+  },
+  {
+   "variable": "TechSupport",
+   "chi2": 828.1971,
+   "p_value": 0.0,
+   "cramers_v": 0.3429
+  },
+  {
+   "variable": "InternetService",
+   "chi2": 732.3096,
+   "p_value": 0.0,
+   "cramers_v": 0.3225
+  },
+  {
+   "variable": "PaymentMethod",
+   "chi2": 648.1423,
+   "p_value": 0.0,
+   "cramers_v": 0.3034
+  },
+  {
+   "variable": "StreamingTV",
+   "chi2": 374.2039,
+   "p_value": 0.0,
+   "cramers_v": 0.2305
+  },
+  {
+   "variable": "PaperlessBilling",
+   "chi2": 258.2776,
+   "p_value": 0.0,
+   "cramers_v": 0.1915
+  },
+  {
+   "variable": "Dependents",
+   "chi2": 189.1292,
+   "p_value": 0.0,
+   "cramers_v": 0.1639
+  },
+  {
+   "variable": "SeniorCitizen",
+   "chi2": 159.4263,
+   "p_value": 0.0,
+   "cramers_v": 0.1505
+  },
+  {
+   "variable": "Partner",
+   "chi2": 158.7334,
+   "p_value": 0.0,
+   "cramers_v": 0.1501
+  },
+  {
+   "variable": "PhoneService",
+   "chi2": 0.915,
+   "p_value": 0.3388,
+   "cramers_v": 0.0114
+  },
+  {
+   "variable": "gender",
+   "chi2": 0.4841,
+   "p_value": 0.4866,
+   "cramers_v": 0.0083
+  }
+ ],
+ "rate_contract": [
+  {
+   "Contract": "Month-to-month",
+   "size": 3875,
+   "churn_rate": 42.71
+  },
+  {
+   "Contract": "One year",
+   "size": 1473,
+   "churn_rate": 11.27
+  },
+  {
+   "Contract": "Two year",
+   "size": 1695,
+   "churn_rate": 2.83
+  }
+ ],
+ "rate_internet": [
+  {
+   "InternetService": "DSL",
+   "size": 2421,
+   "churn_rate": 18.96
+  },
+  {
+   "InternetService": "Fiber optic",
+   "size": 3096,
+   "churn_rate": 41.89
+  },
+  {
+   "InternetService": "No",
+   "size": 1526,
+   "churn_rate": 7.4
+  }
+ ],
+ "rate_payment": [
+  {
+   "PaymentMethod": "Bank transfer (automatic)",
+   "size": 1544,
+   "churn_rate": 16.71
+  },
+  {
+   "PaymentMethod": "Credit card (automatic)",
+   "size": 1522,
+   "churn_rate": 15.24
+  },
+  {
+   "PaymentMethod": "Electronic check",
+   "size": 2365,
+   "churn_rate": 45.29
+  },
+  {
+   "PaymentMethod": "Mailed check",
+   "size": 1612,
+   "churn_rate": 19.11
+  }
+ ],
+ "rate_tenure": [
+  {
+   "tenure_group": "0-6 m",
+   "size": 1481,
+   "churn_rate": 52.94
+  },
+  {
+   "tenure_group": "7-12 m",
+   "size": 705,
+   "churn_rate": 35.89
+  },
+  {
+   "tenure_group": "13-24 m",
+   "size": 1024,
+   "churn_rate": 28.71
+  },
+  {
+   "tenure_group": "25-48 m",
+   "size": 1594,
+   "churn_rate": 20.39
+  },
+  {
+   "tenure_group": "49-72 m",
+   "size": 2239,
+   "churn_rate": 9.51
+  }
+ ],
+ "rate_techsupport": [
+  {
+   "TechSupport": "No",
+   "size": 3473,
+   "churn_rate": 41.64
+  },
+  {
+   "TechSupport": "No internet service",
+   "size": 1526,
+   "churn_rate": 7.4
+  },
+  {
+   "TechSupport": "Yes",
+   "size": 2044,
+   "churn_rate": 15.17
+  }
+ ],
+ "rate_senior": [
+  {
+   "SeniorCitizen": 0,
+   "size": 5901,
+   "churn_rate": 23.61
+  },
+  {
+   "SeniorCitizen": 1,
+   "size": 1142,
+   "churn_rate": 41.68
+  }
+ ],
+ "rate_addons": [
+  {
+   "n_addons": 0,
+   "size": 2793,
+   "churn_rate": 29.75
+  },
+  {
+   "n_addons": 1,
+   "size": 1467,
+   "churn_rate": 38.85
+  },
+  {
+   "n_addons": 2,
+   "size": 1372,
+   "churn_rate": 23.76
+  },
+  {
+   "n_addons": 3,
+   "size": 941,
+   "churn_rate": 12.43
+  },
+  {
+   "n_addons": 4,
+   "size": 470,
+   "churn_rate": 5.32
+  }
+ ],
+ "numeric_tests": [
+  {
+   "variable": "tenure",
+   "median_churn": 10.0,
+   "median_stay": 38.0,
+   "p_value": 0.0,
+   "prob_churner_higher": 0.2601,
+   "spearman_with_churn": -0.3671
+  },
+  {
+   "variable": "MonthlyCharges",
+   "median_churn": 79.65,
+   "median_stay": 64.425,
+   "p_value": 0.0,
+   "prob_churner_higher": 0.6208,
+   "spearman_with_churn": 0.1847
+  },
+  {
+   "variable": "TotalCharges",
+   "median_churn": 703.55,
+   "median_stay": 1679.525,
+   "p_value": 0.0,
+   "prob_churner_higher": 0.3497,
+   "spearman_with_churn": -0.23
+  },
+  {
+   "variable": "n_addons",
+   "median_churn": 1.0,
+   "median_stay": 1.0,
+   "p_value": 0.0,
+   "prob_churner_higher": 0.4054,
+   "spearman_with_churn": -0.1509
+  },
+  {
+   "variable": "avg_monthly_spend",
+   "median_churn": 79.3125,
+   "median_stay": 63.9789,
+   "p_value": 0.0,
+   "prob_churner_higher": 0.621,
+   "spearman_with_churn": 0.1851
+  },
+  {
+   "variable": "charge_gap",
+   "median_churn": 0.0,
+   "median_stay": 0.0,
+   "p_value": 0.6935,
+   "prob_churner_higher": 0.5031,
+   "spearman_with_churn": 0.0047
+  }
+ ],
+ "churn_first_year": 47.438243366880144,
+ "churn_after_year": 17.129915585752524,
+ "share_first12_of_churners": 55.48421615837347,
+ "silhouette": {
+  "3": 0.3880194474031417,
+  "4": 0.3947507962282275,
+  "5": 0.38951028699923973,
+  "6": 0.39181132061025503
+ },
+ "best_k": 4,
+ "segments": [
+  {
+   "segment": "Segment A",
+   "customers": 2399,
+   "churn_rate": 48.02,
+   "tenure": 15.89,
+   "monthly": 79.2,
+   "addons": 0.96,
+   "month_to_month": 87.87,
+   "fiber": 75.61,
+   "share_%": 34.06
+  },
+  {
+   "segment": "Segment B",
+   "customers": 1511,
+   "churn_rate": 25.28,
+   "tenure": 9.6,
+   "monthly": 29.96,
+   "addons": 0.23,
+   "month_to_month": 73.59,
+   "fiber": 0.0,
+   "share_%": 21.45
+  },
+  {
+   "segment": "Segment C",
+   "customers": 2214,
+   "churn_rate": 13.5,
+   "tenure": 56.83,
+   "monthly": 87.76,
+   "addons": 2.71,
+   "month_to_month": 22.99,
+   "fiber": 56.78,
+   "share_%": 31.44
+  },
+  {
+   "segment": "Segment D",
+   "customers": 919,
+   "churn_rate": 3.92,
+   "tenure": 53.9,
+   "monthly": 28.89,
+   "addons": 0.27,
+   "month_to_month": 15.89,
+   "fiber": 2.72,
+   "share_%": 13.05
+  }
+ ],
+ "ablation": [
+  {
+   "experiment": "All candidate features (including rejected ones)",
+   "cv_auc": 0.8452,
+   "change_vs_final": 0.0001
+  },
+  {
+   "experiment": "FINAL feature set (rejected features removed)",
+   "cv_auc": 0.8451,
+   "change_vs_final": 0.0
+  },
+  {
+   "experiment": "Final set minus n_addons",
+   "cv_auc": 0.8453,
+   "change_vs_final": 0.0002
+  },
+  {
+   "experiment": "Final set minus n_streaming",
+   "cv_auc": 0.8447,
+   "change_vs_final": -0.0004
+  },
+  {
+   "experiment": "Final set minus is_autopay",
+   "cv_auc": 0.8451,
+   "change_vs_final": 0.0
+  },
+  {
+   "experiment": "Final set minus multiple_lines",
+   "cv_auc": 0.8447,
+   "change_vs_final": -0.0004
+  },
+  {
+   "experiment": "Final set minus Partner, Dependents, PhoneService, PaperlessBilling",
+   "cv_auc": 0.8436,
+   "change_vs_final": -0.0015
+  },
+  {
+   "experiment": "Final set minus SeniorCitizen",
+   "cv_auc": 0.845,
+   "change_vs_final": -0.0001
+  },
+  {
+   "experiment": "Final set minus PaymentMethod",
+   "cv_auc": 0.8446,
+   "change_vs_final": -0.0005
+  },
+  {
+   "experiment": "Final set minus tenure",
+   "cv_auc": 0.832,
+   "change_vs_final": -0.0131
+  },
+  {
+   "experiment": "Final set minus Contract",
+   "cv_auc": 0.8385,
+   "change_vs_final": -0.0066
+  }
+ ],
+ "vif_all": {
+  "SeniorCitizen": 1.140720429798981,
+  "tenure": 6.303307285602412,
+  "MonthlyCharges": 1000000.0,
+  "n_addons": 2.410758268842548,
+  "n_streaming": 2.4934301468647626,
+  "Partner": 6.033583839274828,
+  "Dependents": 1.8800284519488546,
+  "PhoneService": 1.3960593864773079,
+  "PaperlessBilling": 1.1876538368115348,
+  "multiple_lines": 1.5394116417067027,
+  "is_autopay": 1.2029516724166287,
+  "TotalCharges": 10.383139657257663,
+  "avg_monthly_spend": 1000000.0,
+  "charge_gap": 1000000.0,
+  "family": 7.48036333062711
+ },
+ "vif_final": {
+  "SeniorCitizen": 1.137965161915286,
+  "tenure": 1.8816674263348854,
+  "MonthlyCharges": 4.305120880780338,
+  "n_addons": 2.249475945134059,
+  "n_streaming": 2.4567405493132966,
+  "Partner": 1.4588845576604268,
+  "Dependents": 1.3717141685441778,
+  "PhoneService": 1.387485441776066,
+  "PaperlessBilling": 1.1873311725339666,
+  "multiple_lines": 1.5325729193499156,
+  "is_autopay": 1.2015204837508693
+ },
+ "corr_monthly_avg": 0.9962441745322043,
+ "split": {
+  "train": 5634,
+  "test": 1409,
+  "train_churn": 26.53532126375577,
+  "test_churn": 26.54364797728886,
+  "n_features": 14
+ },
+ "cv_table": [
+  {
+   "model": "Baseline (no skill)",
+   "cv_auc": 0.5,
+   "cv_auc_sd": 0.0,
+   "cv_pr_auc": 0.2654,
+   "cv_brier": 0.1949,
+   "best_params": "-"
+  },
+  {
+   "model": "Logistic regression",
+   "cv_auc": 0.8451,
+   "cv_auc_sd": 0.0119,
+   "cv_pr_auc": 0.6576,
+   "cv_brier": 0.1353,
+   "best_params": "C=10"
+  },
+  {
+   "model": "Random forest",
+   "cv_auc": 0.847,
+   "cv_auc_sd": 0.0107,
+   "cv_pr_auc": 0.6631,
+   "cv_brier": 0.1346,
+   "best_params": "n_estimators=300, min_samples_leaf=20, max_features=0.5, max_depth=12"
+  },
+  {
+   "model": "Gradient boosting",
+   "cv_auc": 0.8488,
+   "cv_auc_sd": 0.0119,
+   "cv_pr_auc": 0.6634,
+   "cv_brier": 0.1341,
+   "best_params": "min_samples_leaf=80, max_leaf_nodes=15, max_iter=300, max_depth=2, learning_rate=0.03, l2_regularization=1"
+  }
+ ],
+ "selected_model": "Gradient boosting",
+ "selection_rule": "highest cross-validated ROC-AUC; logistic regression preferred when within 0.003 (simpler and interpretable)",
+ "test_table": [
+  {
+   "model": "Baseline (no skill)",
+   "test_auc": 0.5,
+   "test_pr_auc": 0.2654,
+   "test_brier": 0.195
+  },
+  {
+   "model": "Logistic regression",
+   "test_auc": 0.8377,
+   "test_pr_auc": 0.6157,
+   "test_brier": 0.1402
+  },
+  {
+   "model": "Random forest",
+   "test_auc": 0.847,
+   "test_pr_auc": 0.6526,
+   "test_brier": 0.1356
+  },
+  {
+   "model": "Gradient boosting",
+   "test_auc": 0.8445,
+   "test_pr_auc": 0.6593,
+   "test_brier": 0.1362
+  }
+ ],
+ "auc_ci": [
+  0.8223831433378118,
+  0.8650629839677173
+ ],
+ "final_test": {
+  "auc": 0.8445387377612441,
+  "pr_auc": 0.6593351835528011,
+  "brier": 0.13622900856510295,
+  "baseline_pr": 0.2654364797728886,
+  "baseline_brier": 0.1949799619120813
+ },
+ "calibration_gap": 0.016658641428480486,
+ "biz": {
+  "value_saved": 893.2959871589085,
+  "contact_cost": 5.0,
+  "offer_cost": 100.0,
+  "success_rate": 0.3
+ },
+ "value": {
+  "k_opt": 830,
+  "share_contacted": 58.9070262597587,
+  "p_threshold": 0.1203668315684067,
+  "p_breakeven": 0.13060247481657256,
+  "profit_opt": 65014.06744783306,
+  "profit_all": 51052.80975922954,
+  "profit_random_at_k": 29991.222214450332,
+  "profit_rule": 61113.313932584264,
+  "k_rule": 773,
+  "scale": 4.998580553584103,
+  "profit_opt_base": 324978.05325414357,
+  "profit_all_base": 255191.58206831347,
+  "profit_rule_base": 305479.8225884961,
+  "caught": 351,
+  "churners_test": 374,
+  "recall_at_k": 93.85026737967914,
+  "precision_at_k": 42.28915662650603,
+  "lift_at_k": 1.593193093228529,
+  "revenue_saved_est": 470186.8183357617
+ },
+ "gain": {
+  "top10": 28.07486631016043,
+  "top20": 49.73262032085562,
+  "top30": 66.57754010695187,
+  "top50": 87.16577540106952
+ },
+ "sensitivity": {
+  "success": [
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5
+  ],
+  "offer": [
+   50,
+   100,
+   150,
+   200
+  ],
+  "profit": [
+   [
+    115241.0,
+    252338.0,
+    391328.0,
+    530352.0,
+    669375.0
+   ],
+   [
+    94905.0,
+    209737.0,
+    324978.0,
+    440219.0,
+    555459.0
+   ],
+   [
+    76605.0,
+    171455.0,
+    266306.0,
+    361156.0,
+    456006.0
+   ],
+   [
+    61651.0,
+    135895.0,
+    211571.0,
+    288176.0,
+    364782.0
+   ]
+  ],
+  "share": [
+   [
+    58.9,
+    68.8,
+    73.1,
+    73.1,
+    73.1
+   ],
+   [
+    54.3,
+    58.9,
+    58.9,
+    58.9,
+    58.9
+   ],
+   [
+    51.8,
+    51.8,
+    51.8,
+    51.8,
+    51.8
+   ],
+   [
+    35.5,
+    40.8,
+    51.8,
+    51.8,
+    51.8
+   ]
+  ],
+  "positive_cells": 20,
+  "total_cells": 20,
+  "min": 61650.635290399834,
+  "max": 669375.465670586
+ },
+ "importance": [
+  {
+   "feature": "Contract",
+   "auc_drop": 0.0829848355679557,
+   "sd": 0.00817470989760396
+  },
+  {
+   "feature": "tenure",
+   "auc_drop": 0.07600187725507415,
+   "sd": 0.005160214537783754
+  },
+  {
+   "feature": "InternetService",
+   "auc_drop": 0.03992025971565612,
+   "sd": 0.007255379502696824
+  },
+  {
+   "feature": "n_addons",
+   "auc_drop": 0.004010953525019982,
+   "sd": 0.0012715756585175773
+  },
+  {
+   "feature": "PaymentMethod",
+   "auc_drop": 0.003946627399312789,
+   "sd": 0.0013692074274839429
+  },
+  {
+   "feature": "PhoneService",
+   "auc_drop": 0.0025041549338224185,
+   "sd": 0.0004381028848315879
+  },
+  {
+   "feature": "PaperlessBilling",
+   "auc_drop": 0.002318151678765464,
+   "sd": 0.0012274558854224633
+  },
+  {
+   "feature": "n_streaming",
+   "auc_drop": 0.0019087722924039522,
+   "sd": 0.001917135553480136
+  },
+  {
+   "feature": "SeniorCitizen",
+   "auc_drop": 0.0011324670403953575,
+   "sd": 0.0003321168876561216
+  },
+  {
+   "feature": "MonthlyCharges",
+   "auc_drop": 0.0008991018453933168,
+   "sd": 0.0014638625451037167
+  }
+ ],
+ "cm": {
+  "tn": 556,
+  "fp": 479,
+  "fn": 23,
+  "tp": 351,
+  "precision": 42.28915662650603,
+  "recall": 93.85026737967914,
+  "specificity": 53.71980676328503,
+  "accuracy": 64.37189496096522,
+  "f1": 58.30564784053156
+ },
+ "cm05": {
+  "tn": 940,
+  "fp": 95,
+  "fn": 185,
+  "tp": 189,
+  "recall": 50.534759358288774,
+  "precision": 66.54929577464789
+ },
+ "miss_profile": [
+  {
+   "feature": "tenure",
+   "caught_churners": 15.077,
+   "missed_churners": 37.609
+  },
+  {
+   "feature": "MonthlyCharges",
+   "caught_churners": 73.469,
+   "missed_churners": 62.063
+  },
+  {
+   "feature": "n_addons",
+   "caught_churners": 0.798,
+   "missed_churners": 1.652
+  },
+  {
+   "feature": "is_autopay",
+   "caught_churners": 0.274,
+   "missed_churners": 0.522
+  },
+  {
+   "feature": "SeniorCitizen",
+   "caught_churners": 0.276,
+   "missed_churners": 0.043
+  },
+  {
+   "feature": "month-to-month share",
+   "caught_churners": 0.923,
+   "missed_churners": 0.217
+  }
+ ],
+ "error_segments": [
+  {
+   "group": "Contract=Month-to-month",
+   "customers": 773,
+   "churn_rate": 42.56,
+   "miss_rate": 1.52,
+   "false_alarm_rate": 88.74,
+   "churners": 329
+  },
+  {
+   "group": "Contract=One year",
+   "customers": 300,
+   "churn_rate": 12.0,
+   "miss_rate": 25.0,
+   "false_alarm_rate": 26.89,
+   "churners": 36
+  },
+  {
+   "group": "Contract=Two year",
+   "customers": 336,
+   "churn_rate": 2.68,
+   "miss_rate": 100.0,
+   "false_alarm_rate": 4.28,
+   "churners": 9
+  },
+  {
+   "group": "tenure_group=0-6 m",
+   "customers": 311,
+   "churn_rate": 55.63,
+   "miss_rate": 1.73,
+   "false_alarm_rate": 89.13,
+   "churners": 173
+  },
+  {
+   "group": "tenure_group=7-12 m",
+   "customers": 138,
+   "churn_rate": 30.43,
+   "miss_rate": 9.52,
+   "false_alarm_rate": 67.71,
+   "churners": 42
+  },
+  {
+   "group": "tenure_group=13-24 m",
+   "customers": 206,
+   "churn_rate": 29.13,
+   "miss_rate": 1.67,
+   "false_alarm_rate": 65.75,
+   "churners": 60
+  },
+  {
+   "group": "tenure_group=25-48 m",
+   "customers": 304,
+   "churn_rate": 21.05,
+   "miss_rate": 10.94,
+   "false_alarm_rate": 42.5,
+   "churners": 64
+  },
+  {
+   "group": "tenure_group=49-72 m",
+   "customers": 450,
+   "churn_rate": 7.78,
+   "miss_rate": 22.86,
+   "false_alarm_rate": 22.41,
+   "churners": 35
+  },
+  {
+   "group": "InternetService=DSL",
+   "customers": 484,
+   "churn_rate": 20.04,
+   "miss_rate": 7.22,
+   "false_alarm_rate": 42.38,
+   "churners": 97
+  },
+  {
+   "group": "InternetService=Fiber optic",
+   "customers": 613,
+   "churn_rate": 41.11,
+   "miss_rate": 3.17,
+   "false_alarm_rate": 73.68,
+   "churners": 252
+  },
+  {
+   "group": "InternetService=No",
+   "customers": 312,
+   "churn_rate": 8.01,
+   "miss_rate": 32.0,
+   "false_alarm_rate": 17.07,
+   "churners": 25
+  },
+  {
+   "group": "PaymentMethod=Bank transfer (automatic)",
+   "customers": 300,
+   "churn_rate": 19.0,
+   "miss_rate": 12.28,
+   "false_alarm_rate": 30.04,
+   "churners": 57
+  },
+  {
+   "group": "PaymentMethod=Credit card (automatic)",
+   "customers": 309,
+   "churn_rate": 16.5,
+   "miss_rate": 9.8,
+   "false_alarm_rate": 30.23,
+   "churners": 51
+  },
+  {
+   "group": "PaymentMethod=Electronic check",
+   "customers": 474,
+   "churn_rate": 43.46,
+   "miss_rate": 2.43,
+   "false_alarm_rate": 80.97,
+   "churners": 206
+  },
+  {
+   "group": "PaymentMethod=Mailed check",
+   "customers": 326,
+   "churn_rate": 18.4,
+   "miss_rate": 10.0,
+   "false_alarm_rate": 41.73,
+   "churners": 60
+  }
+ ],
+ "fairness": [
+  {
+   "attribute": "gender",
+   "group": "Female",
+   "customers": 687,
+   "flagged_%": 59.1,
+   "recall_%": 93.78,
+   "false_alarm_%": 45.55,
+   "precision_%": 44.58,
+   "actual_churn_%": 28.09
+  },
+  {
+   "attribute": "gender",
+   "group": "Male",
+   "customers": 722,
+   "flagged_%": 58.73,
+   "recall_%": 93.92,
+   "false_alarm_%": 46.95,
+   "precision_%": 40.09,
+   "actual_churn_%": 25.07
+  },
+  {
+   "attribute": "SeniorCitizen",
+   "group": "0",
+   "customers": 1187,
+   "flagged_%": 54.59,
+   "recall_%": 92.03,
+   "false_alarm_%": 43.25,
+   "precision_%": 39.2,
+   "actual_churn_%": 23.25
+  },
+  {
+   "attribute": "SeniorCitizen",
+   "group": "1",
+   "customers": 222,
+   "flagged_%": 81.98,
+   "recall_%": 98.98,
+   "false_alarm_%": 68.55,
+   "precision_%": 53.3,
+   "actual_churn_%": 44.14
+  }
+ ],
+ "fair_gap": {
+  "gender_recall_gap": 0.14026851401253282,
+  "gender_flag_gap": 0.371763700218132,
+  "gender_fpr_gap": 1.4035337169883277,
+  "senior_recall_gap": 6.950606329488323,
+  "senior_flag_gap": 27.39057507381012,
+  "senior_fpr_gap": 25.299210367904813
+ },
+ "tiers_test": {
+  "High": 829,
+  "Low": 390,
+  "Medium": 190
+ },
+ "reload_auc": 0.8445387377612441,
+ "model_size_kb": 183.6
+}
