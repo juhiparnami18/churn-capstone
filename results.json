@@ -922,5 +922,203 @@
   "Medium": 190
  },
  "reload_auc": 0.8445387377612441,
- "model_size_kb": 183.6
+ "model_size_kb": 183.6,
+ "honest": {
+  "p_breakeven": 0.13060247481657256,
+  "p_oof": 0.12031630119314721,
+  "p_test_opt": 0.1203668315684067,
+  "profit_test_opt": 324978.05325414357,
+  "profit_theory": 322304.09267476795,
+  "profit_oof": 324978.05325414357,
+  "share_theory": 57.274662881476225,
+  "share_oof": 58.9070262597587,
+  "optimism_pct": 0.8228126646092351,
+  "optimism_pct_oof": 0.0,
+  "profit_ci": [
+   281813.4940403944,
+   362547.11524892435
+  ]
+ },
+ "threshold_table": [
+  {
+   "threshold": 0.0,
+   "share_contacted_%": 75.4,
+   "profit": 308501.7
+  },
+  {
+   "threshold": 0.1,
+   "share_contacted_%": 67.7,
+   "profit": 316679.8
+  },
+  {
+   "threshold": 0.1,
+   "share_contacted_%": 62.5,
+   "profit": 321413.8
+  },
+  {
+   "threshold": 0.1,
+   "share_contacted_%": 57.6,
+   "profit": 321604.3
+  },
+  {
+   "threshold": 0.2,
+   "share_contacted_%": 52.9,
+   "profit": 319755.4
+  },
+  {
+   "threshold": 0.2,
+   "share_contacted_%": 48.4,
+   "profit": 308004.7
+  },
+  {
+   "threshold": 0.2,
+   "share_contacted_%": 43.5,
+   "profit": 301322.3
+  },
+  {
+   "threshold": 0.3,
+   "share_contacted_%": 39.8,
+   "profit": 293005.4
+  },
+  {
+   "threshold": 0.4,
+   "share_contacted_%": 30.0,
+   "profit": 259547.3
+  },
+  {
+   "threshold": 0.5,
+   "share_contacted_%": 20.2,
+   "profit": 203491.6
+  }
+ ],
+ "seeds": {
+  "auc_mean": 0.847715001679196,
+  "auc_sd": 0.010647357359046414,
+  "auc_min": 0.828817587641117,
+  "auc_max": 0.8627140974967061,
+  "profit_mean": 320067.8285411394,
+  "profit_sd": 7820.603338958181,
+  "profit_min": 308148.616577243,
+  "profit_max": 329586.80052790645
+ },
+ "learning_curve": [
+  {
+   "fraction": 0.1,
+   "n_train": 563,
+   "auc_mean": 0.8338169417964814,
+   "auc_sd": 0.0030729512653556623
+  },
+  {
+   "fraction": 0.25,
+   "n_train": 1408,
+   "auc_mean": 0.8414598672143428,
+   "auc_sd": 0.004451673421827509
+  },
+  {
+   "fraction": 0.5,
+   "n_train": 2817,
+   "auc_mean": 0.8445751633986929,
+   "auc_sd": 0.0016598687415606596
+  },
+  {
+   "fraction": 0.75,
+   "n_train": 4225,
+   "auc_mean": 0.844240099201736,
+   "auc_sd": 0.0017237381881123988
+  },
+  {
+   "fraction": 1.0,
+   "n_train": 5634,
+   "auc_mean": 0.8445387377612441,
+   "auc_sd": 0.0
+  }
+ ],
+ "lc_gain_half_to_full": -3.6425637448767034e-05,
+ "lc_gain_quarter_to_half": 0.003115296184350025,
+ "dependence": [
+  {
+   "features": "All 14 features",
+   "test_auc": 0.8445,
+   "change": 0.0
+  },
+  {
+   "features": "Without Contract",
+   "test_auc": 0.8409,
+   "change": -0.0037
+  },
+  {
+   "features": "Without tenure",
+   "test_auc": 0.8167,
+   "change": -0.0279
+  },
+  {
+   "features": "Without Contract and tenure",
+   "test_auc": 0.7887,
+   "change": -0.0559
+  },
+  {
+   "features": "Without any billing or payment fields",
+   "test_auc": 0.8453,
+   "change": 0.0008
+  }
+ ],
+ "value_sensitivity": [
+  {
+   "value_multiplier": 0.25,
+   "value_saved": 223.32,
+   "breakeven_p": 0.52,
+   "best_share_%": 20.23,
+   "best_profit": 13768.43,
+   "all_profit": -120556.0
+  },
+  {
+   "value_multiplier": 0.4,
+   "value_saved": 357.32,
+   "breakeven_p": 0.33,
+   "best_share_%": 35.49,
+   "best_profit": 61484.31,
+   "all_profit": -45406.49
+  },
+  {
+   "value_multiplier": 0.6,
+   "value_saved": 535.98,
+   "breakeven_p": 0.22,
+   "best_share_%": 51.81,
+   "best_profit": 141538.55,
+   "all_profit": 54792.87
+  },
+  {
+   "value_multiplier": 1.0,
+   "value_saved": 893.3,
+   "breakeven_p": 0.13,
+   "best_share_%": 58.91,
+   "best_profit": 324978.05,
+   "all_profit": 255191.58
+  },
+  {
+   "value_multiplier": 1.5,
+   "value_saved": 1339.94,
+   "breakeven_p": 0.09,
+   "best_share_%": 68.84,
+   "best_profit": 561699.91,
+   "all_profit": 505689.97
+  }
+ ],
+ "ab": {
+  "n_flagged": 4149,
+  "baseline_churn_flagged": 42.28915662650603,
+  "assumed_effect_pp": 12.686746987951809,
+  "n_per_arm": {
+   "0.03": 4209,
+   "0.05": 1501,
+   "0.10": 364
+  },
+  "n_assumed": 221,
+  "mde_by_holdout": {
+   "10%": 7.169338834887451,
+   "20%": 5.373850029846483,
+   "30%": 4.6898390397841165,
+   "50%": 4.297913609374436
+  }
+ }
 }
